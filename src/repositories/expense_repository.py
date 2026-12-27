@@ -1,0 +1,57 @@
+
+from src.database.connection import get_connection
+from src.models.expense import Expense
+
+
+def create_expense(expense: Expense, submission_id: int) -> int:
+    """Save a confirmed expense and return its generated ID."""
+
+    with get_connection() as connection:
+        cursor = connection.execute(
+            """
+            INSERT INTO expenses (
+                submission_id,
+                description,
+                amount,
+                currency,
+                expense_date
+            )
+            VALUES (?, ?, ?, ?, ?)
+            """,
+            (
+                submission_id,
+                expense.description,
+                str(expense.amount),
+                expense.currency,
+                expense.expense_date.isoformat()
+                if expense.expense_date
+                else None,
+            ),
+        )
+
+        return cursor.lastrowid
+
+
+def get_expenses_by_submission(submission_id: int) -> list[Expense]:
+    """Retrieve all expenses belonging to a submission."""
+
+    with get_connection() as connection:
+        rows = connection.execute(
+            """
+            SELECT description, amount, currency, expense_date
+            FROM expenses
+            WHERE submission_id = ?
+            ORDER BY id
+            """,
+            (submission_id,),
+        ).fetchall()
+
+        return [
+            Expense(
+                description=row["description"],
+                amount=row["amount"],
+                currency=row["currency"],
+                expense_date=row["expense_date"],
+            )
+            for row in rows
+        ]
