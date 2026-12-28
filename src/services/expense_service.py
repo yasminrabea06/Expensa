@@ -1,14 +1,25 @@
 from src.models.expense import Expense
-from src.repositories.expense_repository import create_expense
-from src.repositories.submission_repository import get_submission_by_id
+from src.repositories.expense_repository import confirm_expenses
 
 
-def save_confirmed_expense(submission_id: int, expense: Expense) -> int:
-    '''Save a confirmed expense linked to an existing submission.'''
+def confirm_submission_expenses(
+    submission_id: int,
+    expenses: list[Expense],
+) -> list[int]:
+    """Confirm and save all expenses for a submission."""
 
-    submission = get_submission_by_id(submission_id)
+    return confirm_expenses(expenses, submission_id)
 
-    if submission is None:
-        raise ValueError("Submission not found.")
 
-    return create_expense(expense, submission_id)
+def save_confirmed_expense(
+    submission_id: int,
+    expense: Expense,
+) -> int:
+    """Confirm and save a single expense."""
+
+    expense_ids = confirm_submission_expenses(
+        submission_id,
+        [expense],
+    )
+
+    return expense_ids[0]

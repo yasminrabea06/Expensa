@@ -1,10 +1,114 @@
-
 from src.database.connection import get_connection
 from src.models.expense import Expense
+from src.models.submission import SubmissionStatus
+
+
+def create_expenses(
+    expenses: list[Expense],
+    submission_id: int,
+) -> list[int]:
+    """Save multiple expenses in a single transaction."""
+
+    if not expenses:
+        raise ValueError("At least one expense is required.")
+
+    expense_ids = []
+
+    with get_connection() as connection:
+        for expense in expenses:
+            cursor = connection.execute(
+                """
+                INSERT INTO expenses (
+                    submission_id,
+                    description,
+                    amount,
+                    currency,
+                    expense_date
+                )
+                VALUES (?, ?, ?, ?, ?)
+                """,
+                (
+                    submission_id,
+                    expense.description,
+                    str(expense.amount),
+                    expense.currency,
+                    expense.expense_date.isoformat()
+                    if expense.expense_date
+                    else None,
+                ),
+            )
+
+            expense_ids.append(cursor.lastrowid)
+
+    return expense_ids
+
+
+def confirm_expenses(
+    expenses: list[Expense],
+    submission_id: int,
+) -> list[int]:
+    """Save confirmed expenses and update submission status atomically."""
+
+    if not expenses:
+        raise ValueError("At least one expense is required.")
+
+    with get_connection() as connection:
+        submission = connection.execute(
+            """
+            SELECT status
+            FROM submissions
+            WHERE id = ?
+            """,
+            (submission_id,),
+        ).fetchone()
+
+        if submission is None:
+            raise ValueError("Submission not found.")
+
+        if submission["status"] != SubmissionStatus.READY_FOR_CONFIRMATION.value:
+            raise ValueError("Submission is not ready for confirmation.")
+
+        expense_ids = []
+
+        for expense in expenses:
+            cursor = connection.execute(
+                """
+                INSERT INTO expenses (
+                    submission_id,
+                    description,
+                    amount,
+                    currency,
+                    expense_date
+                )
+                VALUES (?, ?, ?, ?, ?)
+                """,
+                (
+                    submission_id,
+                    expense.description,
+                    str(expense.amount),
+                    expense.currency,
+                    expense.expense_date.isoformat()
+                    if expense.expense_date
+                    else None,
+                ),
+            )
+
+            expense_ids.append(cursor.lastrowid)
+
+        connection.execute(
+            """
+            UPDATE submissions
+            SET status = ?, error_message = NULL
+            WHERE id = ?
+            """,
+            (SubmissionStatus.CONFIRMED.value, submission_id),
+        )
+
+    return expense_ids
 
 
 def create_expense(expense: Expense, submission_id: int) -> int:
-    """Save a confirmed expense and return its generated ID."""
+    """Save a single expense and return its generated ID."""
 
     with get_connection() as connection:
         cursor = connection.execute(
