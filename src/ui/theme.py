@@ -1,5 +1,3 @@
-from datetime import date
-
 import streamlit as st
 
 
@@ -12,11 +10,11 @@ def apply_theme():
         @import url('https://fonts.googleapis.com/css2?family=Urbanist:wght@500;600;700&family=Inter:wght@400;500;600;700&family=Cairo:wght@400;600&display=swap');
 
         :root {
-            --ink: #35313F; --muted: #56525F; --line: #E7E2F6;
-            --canvas: #F6F5FB; --surface: #FFFFFF; --soft: #F5F2FD;
-            --lavender: #C9BBF7; --lavender-soft: #E4DCFC; --violet: #5237B8;
+            --ink: #35313F; --muted: #56525F; --line: #ECEBEF;
+            --canvas: #F4F4F4; --surface: #FFFFFF; --soft: #F3F3F5;
+            --lavender: #C8B8F7; --lavender-soft: #DED1FC; --violet: #5237B8;
             --edge: #C9BBF7; --lime-deep: #A9D065; --ease: .2s ease;
-            --lime: #DCEFBB;
+            --lime: #E0F0CB;
             --body: 'Inter', 'Cairo', sans-serif;
             --display: 'Urbanist', 'Cairo', sans-serif;
         }
@@ -94,29 +92,27 @@ def apply_theme():
         [data-testid="stTooltipIcon"] svg { color: var(--violet); stroke: var(--violet); }
 
         /* Inputs: every wrapper layer is light, so no dark layer can show through */
-        .stApp [data-baseweb="input"], .stApp [data-baseweb="textarea"], .stApp [data-baseweb="select"] > div {
-            background: #FFF !important; border: 1px solid var(--edge) !important; border-radius: 14px !important; transition: border-color var(--ease), box-shadow var(--ease); }
-        .stApp [data-baseweb="base-input"], .stApp input, .stApp textarea, [data-testid="stNumberInput"] button {
+        
+        .stApp input, .stApp textarea, [data-testid="stNumberInput"] button {
             background: #FFF !important; color: var(--ink) !important; -webkit-text-fill-color: var(--ink); caret-color: var(--ink); }
         .stApp input, .stApp textarea { font-size: 14px; unicode-bidi: plaintext; }
         .stApp input::placeholder, .stApp textarea::placeholder { color: #76717F !important; -webkit-text-fill-color: #76717F; opacity: 1; }
-        .stApp [data-baseweb="input"]:hover, .stApp [data-baseweb="textarea"]:hover, .stApp [data-baseweb="select"] > div:hover { border-color: var(--lime-deep) !important; }
-        .stApp [data-baseweb="input"]:focus-within, .stApp [data-baseweb="textarea"]:focus-within, .stApp [data-baseweb="select"] > div:focus-within {
-            border-color: var(--violet) !important; box-shadow: 0 0 0 3px var(--lavender-soft); }
-        .stApp [data-baseweb="select"] * { color: var(--ink); }
+        
+        
+        
         [data-testid="stFileUploaderDropzone"] { background: #FFF !important; border: 1px dashed var(--violet); border-radius: 16px; }
         [data-testid="stFileUploader"] *, [data-testid="stFileUploaderDropzone"] * { color: var(--ink) !important; }
 
         /* Popups: date picker, menus, tooltips, toasts */
-        [data-baseweb="popover"] div, [data-baseweb="calendar"], [data-baseweb="menu"], [data-baseweb="tooltip"], [data-testid="stToast"] {
+        [data-testid="stToast"] {
             background-color: #FFF; color: var(--ink) !important; }
-        [data-baseweb="calendar"] button, [data-baseweb="calendar"] svg { color: var(--ink); }
-        [data-baseweb="calendar"] [aria-selected="true"]::after { background-color: var(--lavender) !important; border-color: var(--violet) !important; }
+        
+        
 
         /* Checkboxes and toggles */
-        [data-testid="stCheckbox"] label[data-baseweb="checkbox"] > span { background-color: #FFF; border: 2px solid var(--violet) !important; }
+        
         [data-testid="stCheckbox"] label:has(input:checked) > span { background-color: var(--violet); }
-        [data-testid="stCheckbox"] label[data-baseweb="checkbox"] > div:first-of-type:not([data-testid]) { background-color: #8B8696; }
+        
         [data-testid="stCheckbox"] label:has(input:checked) > div:first-of-type:not([data-testid]) { background-color: var(--violet); }
 
         /* Buttons: white secondary, lavender primary, green confirm */
@@ -126,8 +122,7 @@ def apply_theme():
         .stApp button p, .stApp button span { color: inherit !important; }
         .stApp [data-testid="stFormSubmitButton"] button { background: var(--lavender) !important; }
         .stApp [data-testid="stForm"]:has([data-testid="stCheckbox"]) [data-testid="stFormSubmitButton"] button { background: var(--lime) !important; border-color: var(--lime-deep) !important; }
-        .stApp .stButton > button:hover, .stApp [data-testid="stFormSubmitButton"] button:hover { transform: translateY(-1px); box-shadow: 0 6px 16px rgba(82,55,184,.18); }
-        .stApp button:active { transform: scale(.98) !important; }
+        .stApp .stButton > button:hover, .stApp [data-testid="stFormSubmitButton"] button:hover { box-shadow: 0 6px 16px rgba(82,55,184,.18); }
         .stApp button:focus-visible, .stApp a:focus-visible { outline: 2px solid var(--violet) !important; outline-offset: 2px; }
 
         /* Alerts and expander */
@@ -142,7 +137,7 @@ def apply_theme():
         .st-key-history_table { padding: 16px; }
         .st-key-history_head { background: var(--lavender-soft); border-radius: 12px; padding: 10px 12px; }
         .st-key-history_table [class*="st-key-row_"] { border-bottom: 1px solid var(--line); padding: 6px 12px; }
-        .exp-th { font-size: 10px; font-weight: 700; text-transform: uppercase; color: var(--muted); }
+        .exp-th { font-size: 10px; font-weight: 700; text- color: var(--muted); }
         .exp-td { font-size: 13px; overflow-wrap: anywhere; unicode-bidi: plaintext; }
         .exp-strong { font-weight: 600; }
         .exp-chip { display: inline-block; background: var(--lavender-soft); color: var(--violet); border-radius: 20px; padding: 3px 10px; font-size: 11px; font-weight: 600; }
@@ -162,15 +157,12 @@ def apply_theme():
         .exp-credit { text-align: center; font-size: 11px; color: var(--muted); margin-top: 4px; }
 
         /* Motion */
-        @keyframes expUp { from { opacity: 0; transform: translateY(10px); } }
-        .exp-hero, [data-testid="stForm"], [data-testid="stMetric"], .st-key-history_table { animation: expUp .4s ease backwards; }
-        [data-testid="stExpanderDetails"], [data-baseweb="popover"] { animation: expUp .2s ease backwards; }
+        
         [data-testid="stMetric"], .exp-sidebar-info, [data-testid="stSidebar"] [data-testid="stPageLink"] a, .st-key-history_table [class*="st-key-row_"] {
             transition: transform var(--ease), box-shadow var(--ease), background-color var(--ease); }
-        [data-testid="stMetric"]:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(30,20,60,.07); }
         .st-key-history_table [class*="st-key-row_"]:hover { background: #F8F7FB; }
         @media (prefers-reduced-motion: reduce) {
-            .stApp *, [data-baseweb="popover"] { animation: none !important; transition: none !important; }
+            .stApp * { transition: none !important; }
         }
         /* Sidebar navigation: hover is soft green, current page is lavender */
         section[data-testid="stSidebar"] > div:first-child { background: #FDFCFF; border: 1px solid var(--line); }
@@ -196,8 +188,8 @@ def apply_theme():
         .exp-td { line-height: 1.5; }
 
         /* Toggle: lavender track and handle when off, violet track with green handle when on */
-        .stApp [data-testid="stCheckbox"] label[data-baseweb="checkbox"] > div:first-of-type:not([data-testid]) { background-color: var(--lavender-soft) !important; }
-        .stApp [data-testid="stCheckbox"] label[data-baseweb="checkbox"] > div:first-of-type:not([data-testid]) > div { background-color: #8B72E0 !important; }
+        
+        
         .stApp [data-testid="stCheckbox"] label:has(input:checked) > div:first-of-type:not([data-testid]) { background-color: #7C62E0 !important; }
         .stApp [data-testid="stCheckbox"] label:has(input:checked) > div:first-of-type:not([data-testid]) > div { background-color: var(--lime) !important; }
         .stApp [data-testid="stCheckbox"] label:has(input:checked) > span { background-color: #7C62E0 !important; border-color: #7C62E0 !important; }
@@ -221,10 +213,7 @@ def apply_theme():
             color: var(--violet) !important; stroke: var(--violet) !important; fill: none !important; opacity: 1 !important; }
 
         /* Tooltip: clear the dark wrappers, then draw one light box */
-        [data-baseweb="tooltip"], [data-baseweb="tooltip"] div,
-        [data-baseweb="popover"]:has([data-testid="stTooltipContent"]),
-        [data-baseweb="popover"]:has([data-testid="stTooltipContent"]) div {
-            background: transparent !important; box-shadow: none !important; border-color: transparent !important; }
+        
         body div[data-testid="stTooltipContent"][data-testid] {
             background: #F1EDFE !important; border: 1px solid var(--edge) !important; border-radius: 12px !important;
             box-shadow: 0 8px 22px rgba(82,55,184,.16) !important; padding: 10px 14px !important;
@@ -234,7 +223,7 @@ def apply_theme():
         .stApp [data-testid="stTooltipIcon"], .stApp [data-testid="stTooltipIcon"] div,
         .stApp [data-testid="stTooltipIcon"] button, .stApp [data-testid="stWidgetLabel"] [data-testid="stTooltipHoverTarget"] button {
             background: transparent !important; border: 0 !important; box-shadow: none !important;
-            outline: none !important; padding: 0 !important; min-height: 0 !important; transform: none !important; }
+            outline: none !important; padding: 0 !important; min-height: 0 !important; }
         .stApp [data-testid="stTooltipIcon"] button:focus-visible svg { border-radius: 50%; outline: 2px solid var(--violet); outline-offset: 1px; }
         /* Upload area: before and after choosing a file */
         .stApp [data-testid="stFileUploader"] div, .stApp [data-testid="stFileUploader"] section,
@@ -247,35 +236,67 @@ def apply_theme():
         .stApp [data-testid="stFileUploader"] svg { color: var(--violet) !important; }
 
         /* Date input */
-        .stApp [data-testid="stDateInput"] [data-baseweb="input"] div { background-color: #FFF !important; }
+        
         .stApp [data-testid="stDateInput"] svg { color: var(--violet) !important; fill: var(--violet) !important; }
 
         /* Calendar popup */
-        body [data-baseweb="calendar"] { background-color: #FCFBFF !important; border: 1px solid var(--edge); border-radius: 16px; }
-        body [data-baseweb="calendar"] div { background-color: transparent !important; color: var(--ink) !important; border-color: var(--line) !important; }
-        body [data-baseweb="calendar"] button, body [data-baseweb="calendar"] button * { background-color: transparent; color: var(--violet) !important; }
-        body [data-baseweb="calendar"] svg { color: var(--violet) !important; fill: var(--violet) !important; }
-        body [data-baseweb="calendar"] button:hover { background-color: var(--lime) !important; }
-        body [data-baseweb="calendar"] [role="gridcell"] { isolation: isolate; }
-        body [data-baseweb="calendar"] [role="gridcell"]::after { border-color: transparent !important; }
-        body [data-baseweb="calendar"] [role="gridcell"]:hover::after { background-color: var(--lime) !important; border-color: var(--lime-deep) !important; }
-        body [data-baseweb="calendar"] [role="gridcell"][aria-selected="true"]::after,
-        body [data-baseweb="calendar"] [role="gridcell"][aria-label^="Selected"]::after { background-color: var(--lavender) !important; border-color: #7C62E0 !important; }
-        body [data-baseweb="calendar"] [role="gridcell"][aria-disabled="true"] { color: #9994A6 !important; }
-        body [data-baseweb="menu"] li { background-color: #FFF !important; color: var(--ink) !important; }
-        body [data-baseweb="menu"] li:hover { background-color: var(--lime) !important; }
-        body [data-baseweb="menu"] li[aria-selected="true"] { background-color: var(--lavender-soft) !important; }
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        /* Expense filters and export */
+        .st-key-filters { background: #FFF; border: 1px solid var(--line); border-radius: 20px; padding: 20px; }
+        .stApp [data-testid="stDownloadButton"] button { border-radius: 40px; min-height: 42px; font-weight: 600; background: var(--lime) !important; color: var(--ink) !important; border: 1px solid var(--lime-deep) !important; }
+        .stApp [data-testid="stDownloadButton"] button:hover:enabled { background: #CFE7A3 !important; }
+        .stApp [data-testid="stDownloadButton"] button:disabled { background: var(--soft) !important; border-color: var(--line) !important; color: #8B8696 !important; }
+        /* Filter card */
+        .st-key-filters { gap: .75rem; box-shadow: 0 8px 24px rgba(82,55,184,.06); }
+        .st-key-filters [data-testid="stMarkdownContainer"] { margin-bottom: 0; }
+        .exp-match { font-size: 13px; color: var(--muted); }
+        .stApp .st-key-filters .stButton > button { background: var(--lavender-soft) !important; }
+        .stApp .st-key-filters .stButton > button:hover { background: var(--lavender) !important; }
+
+        /* Empty states and notices share the card shape */
+        [data-testid="stAlert"] { border: 1px solid var(--line); border-radius: 16px; overflow: hidden; }
+        /* Text fields, dropdowns and date fields */
+        body [data-testid="stTextInputRootElement"], body [data-testid="stTextAreaRootElement"], body [data-testid="stSelectbox"] [role="group"], body [data-testid="stDateInputField"] { background: #FFFFFF !important; border: 1px solid var(--lavender) !important; border-radius: 14px !important; transition: border-color .15s ease, box-shadow .15s ease; }
+        body [data-testid="stTextInputRootElement"] *, body [data-testid="stTextAreaRootElement"] *, body [data-testid="stSelectbox"] [role="group"] *, body [data-testid="stDateInputField"] * { background-color: transparent !important; color: var(--ink) !important; -webkit-text-fill-color: var(--ink); caret-color: var(--ink); }
+        body [data-testid="stTextInputRootElement"]:hover, body [data-testid="stTextAreaRootElement"]:hover, body [data-testid="stSelectbox"] [role="group"]:hover, body [data-testid="stDateInputField"]:hover { border-color: #9F87EC !important; }
+        body [data-testid="stTextInputRootElement"]:focus-within, body [data-testid="stTextAreaRootElement"]:focus-within, body [data-testid="stSelectbox"] [role="group"]:focus-within, body [data-testid="stDateInputField"]:focus-within { border-color: #8B72E0 !important; box-shadow: 0 0 0 3px rgba(200,184,247,.45) !important; }
+        body input::placeholder, body textarea::placeholder, body [data-testid="stDateInputField"] [data-placeholder] { color: #77737F !important; -webkit-text-fill-color: #77737F !important; opacity: 1; }
+        body [data-testid="stTextInputRootElement"] svg, body [data-testid="stTextAreaRootElement"] svg, body [data-testid="stSelectbox"] [role="group"] svg, body [data-testid="stDateInputField"] svg { color: var(--violet) !important; }
+
+        /* Dropdown menus and calendar popups */
+        body [data-testid="stSelectboxVirtualDropdown"], body [data-testid="stDateInputCalendar"], body [data-testid="stDateInputHeaderPickerPopover"] { background: #FFFFFF !important; border: 1px solid var(--lavender) !important; border-radius: 16px !important; box-shadow: 0 10px 28px rgba(53,49,63,.10) !important; }
+        body [data-testid="stSelectboxVirtualDropdown"] *, body [data-testid="stDateInputCalendar"] *, body [data-testid="stDateInputHeaderPickerPopover"] * { background-color: transparent !important; color: var(--ink) !important; -webkit-text-fill-color: var(--ink); border-color: var(--line) !important; }
+        body [data-testid="stSelectboxVirtualDropdown"] svg, body [data-testid="stDateInputCalendar"] svg, body [data-testid="stDateInputHeaderPickerPopover"] svg { color: var(--violet) !important; }
+        body [data-testid="stSelectboxVirtualDropdown"] [data-hovered], body [data-testid="stDateInputCalendar"] [data-hovered], body [data-testid="stDateInputHeaderPickerPopover"] [data-hovered], body [data-testid="stSelectboxVirtualDropdown"] [role="option"][data-focused], body [data-testid="stDateInputCalendar"] [role="option"][data-focused], body [data-testid="stDateInputHeaderPickerPopover"] [role="option"][data-focused] { background-color: var(--lime) !important; border-radius: 10px; }
+        body [data-testid="stSelectboxVirtualDropdown"] [data-selected], body [data-testid="stDateInputCalendar"] [data-selected], body [data-testid="stDateInputHeaderPickerPopover"] [data-selected], body [data-testid="stSelectboxVirtualDropdown"] [role="option"][aria-selected="true"], body [data-testid="stDateInputCalendar"] [role="option"][aria-selected="true"], body [data-testid="stDateInputHeaderPickerPopover"] [role="option"][aria-selected="true"] { background-color: var(--lavender) !important; border-radius: 10px; font-weight: 600; }
+        body [data-testid="stDateInputCalendar"] [data-today] { box-shadow: inset 0 0 0 2px #8DB34F; border-radius: 10px; }
+        body [data-testid="stDateInputCalendar"] [data-outside-month], body [data-testid="stDateInputCalendar"] [data-disabled] { color: #9C98A5 !important; -webkit-text-fill-color: #9C98A5; }
+
+        @media (prefers-reduced-motion: reduce) { .stApp * { transition: none !important; } }
+        /* Notices stay light: neutral by default, then tinted by type */
+        .stApp [data-testid="stAlertContainer"] { background: #F3F3F5 !important; }
+        .stApp [data-testid="stAlertContainer"]:has([data-testid="stAlertContentInfo"]) { background: var(--lavender-soft) !important; }
+        .stApp [data-testid="stAlertContainer"]:has([data-testid="stAlertContentSuccess"]) { background: var(--lime) !important; }
+        /* Remove the default accent left on checkboxes, calendar hover and input hints */
+        .stApp [data-testid="stCheckbox"] label div { border-color: #8B72E0 !important; }
+        body [data-testid="stDateInputCalendar"] [data-hovered]:not([data-today]) { box-shadow: inset 0 0 0 1px #8DB34F !important; }
+        body [data-testid="stDateInputCalendar"] [data-today]::after { background: #8DB34F !important; }
+        body [data-testid="stDateInputCalendar"] [data-today] { color: var(--ink) !important; text-decoration-color: #8DB34F !important; }
+        body [data-testid="InputInstructions"], body [data-testid="InputInstructions"] * { color: var(--muted) !important; }
         </style>
         """,
-        unsafe_allow_html=True,
-    )
-
-    today = date.today()
-    suffix = "th" if 11 <= today.day <= 13 else {1: "st", 2: "nd", 3: "rd"}.get(today.day % 10, "th")
-    label = f"{today:%B} {today.day}{suffix} {today.year}"
-    st.markdown(
-        f'<style>body [data-baseweb="calendar"] [role="gridcell"][aria-label*="{label}"]::after '
-        '{ border: 2px solid #7FA93B !important; }</style>',
         unsafe_allow_html=True,
     )
 
