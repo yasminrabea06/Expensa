@@ -1,6 +1,7 @@
 from src.database.connection import get_connection
 from src.models.expense import Expense
 from src.models.submission import SubmissionStatus
+from src.models.expense import Expense, ExpenseHistoryItem
 
 
 def create_expenses(
@@ -159,3 +160,71 @@ def get_expenses_by_submission(submission_id: int) -> list[Expense]:
             )
             for row in rows
         ]
+
+def get_all_confirmed_expenses() -> list[ExpenseHistoryItem]:
+    """Retrieve all confirmed expenses with submission information."""
+
+    with get_connection() as connection:
+        rows = connection.execute(
+            """
+            SELECT
+                e.id,
+                e.submission_id,
+                s.technician_name,
+                e.description,
+                e.amount,
+                e.currency,
+                e.expense_date,
+                s.created_at AS submitted_at
+            FROM expenses AS e
+            INNER JOIN submissions AS s
+                ON e.submission_id = s.id
+            WHERE s.status = ?
+            ORDER BY s.created_at DESC, e.id DESC
+            """,
+            (SubmissionStatus.CONFIRMED.value,),
+        ).fetchall()
+
+        return [
+            ExpenseHistoryItem(**dict(row))
+            for row in rows
+        ]
+
+
+def update_confirmed_expense(
+    expense_id: int,
+    expense: Expense,
+) -> bool:
+    """Update an existing confirmed expense."""
+
+    with get_connection() as connection:
+        cursor = connection.execute(
+            """
+            UPDATE expenses
+            SET
+                description = ?,
+                amount = ?,
+                currency = ?,
+                expense_date = ?
+            WHERE id = ?
+              AND submission_id IN (
+                  SELECT id
+                  FROM submissions
+                  WHERE status = ?
+              )
+            """,
+            (
+                expense.description,
+                str(expense.amount),
+                expense.currency,
+                (
+                    expense.expense_date.isoformat()
+                    if expense.expense_date
+                    else None
+                ),
+                expense_id,
+                SubmissionStatus.CONFIRMED.value,
+            ),
+        )
+
+        return cursor.rowcount > 0

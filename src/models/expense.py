@@ -1,7 +1,7 @@
-
-from datetime import date
+from datetime import date, datetime
 from decimal import Decimal
-from pydantic import BaseModel, Field
+
+from pydantic import BaseModel, Field\
 
 
 class ExtractedExpense(BaseModel):
@@ -21,3 +21,16 @@ class Expense(BaseModel):
     amount: Decimal = Field(gt=0)
     currency: str = Field(default="EGP", min_length=3, max_length=3)
     expense_date: date | None = None
+
+
+class ExpenseHistoryItem(BaseModel):
+    """Expense record enriched with submission information."""
+
+    id: int
+    submission_id: int
+    technician_name: str
+    description: str
+    amount: Decimal
+    currency: str
+    expense_date: date | None = None
+    submitted_at: datetime
