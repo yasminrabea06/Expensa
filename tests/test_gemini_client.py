@@ -4,6 +4,7 @@ from unittest.mock import MagicMock, patch
 import httpx
 import pytest
 from google.genai import errors
+from PIL import Image
 
 from src.core.errors import (
     LLMConfigurationError,
@@ -164,3 +165,61 @@ def test_extract_expenses_sends_text_and_configuration(
     ]
     assert kwargs["config"].response_mime_type == "application/json"
     assert kwargs["config"].response_schema == ExpenseExtractionResult
+
+
+def test_extract_expenses_with_image_only(mock_client, valid_result):
+    response = mock_client.models.generate_content.return_value
+    response.parsed = valid_result
+
+    receipt = Image.new("RGB", (100, 100))
+
+    result = extract_expenses(image=receipt)
+
+    assert result == valid_result
+
+    kwargs = mock_client.models.generate_content.call_args.kwargs
+    assert kwargs["contents"] == [receipt]
+
+
+def test_extract_expenses_with_text_and_image(mock_client, valid_result):
+    response = mock_client.models.generate_content.return_value
+    response.parsed = valid_result
+
+    receipt = Image.new("RGB", (100, 100))
+    text = "Fuel expense"
+
+    result = extract_expenses(text=text, image=receipt)
+
+    assert result == valid_result
+
+    kwargs = mock_client.models.generate_content.call_args.kwargs
+    assert kwargs["contents"] == [
+        "Technician submission:\nFuel expense",
+        receipt,
+    ]
+
+
+def test_extract_expenses_configures_retry_options(
+    mock_settings, valid_result
+):
+    with patch(
+        "src.integrations.llm.gemini_client.genai.Client"
+    ) as client_class:
+        client = client_class.return_value
+        client.models.generate_content.return_value.parsed = valid_result
+
+        extract_expenses(text="Fuel 250 EGP")
+
+        client_class.assert_called_once()
+        kwargs = client_class.call_args.kwargs
+
+        assert kwargs["api_key"] == mock_settings.GEMINI_API_KEY
+
+        retry_options = kwargs["http_options"].retry_options
+
+        assert retry_options.attempts == 3
+        assert retry_options.initial_delay == 1.0
+        assert retry_options.max_delay == 4.0
+        assert retry_options.http_status_codes == [
+            408, 429, 500, 502, 503, 504, 529
+        ]
