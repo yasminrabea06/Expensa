@@ -2,180 +2,216 @@
 
 **Smart Expense Management**
 
-Expensa is an AI-powered expense management application built for the
-Sprint 1 individual project. It helps field technicians submit expenses
-using natural-language messages or receipt images, extracts structured
-expense details, and allows users to review saved expenses.
+Expensa is an AI-powered expense management application developed as an individual Sprint 1 project for the Applied AI & GenAI Development track.
+
+It helps field technicians submit business expenses through natural-language messages or receipt images. Using Google Gemini, the application extracts structured expense information, validates the results, and allows technicians to review and correct the extracted details before confirming them.
 
 ## Project Overview
 
-Field technicians may incur expenses such as:
+Field technicians may incur business expenses such as:
 
--   Fuel
--   Parking
--   Spare parts
--   Meals
+- Fuel
+- Parking
+- Spare parts
+- Meals
 
-Instead of filling out a traditional expense form, a technician can
-describe one or more expenses in a chat message or attach a receipt
-image. Expensa processes the submission and extracts the available
-expense information into a structured format.
+Instead of filling out traditional expense forms, technicians can describe one or more expenses in a chat message or attach a receipt image.
 
-**Important:** Expense amounts must never be guessed. If the amount is
-missing, unclear, or uncertain, the application should ask the user to
-clarify it before the expense is saved.
+Expensa processes the submission and extracts available expense information into structured records.
+
+**Important:** Expense amounts must never be guessed. When essential information is missing or unclear, the application requests clarification or allows the technician to correct the extracted information before confirmation.
 
 ## Main Features
 
--   **Chat-based expense submission:** Submit expenses using
-    natural-language messages.
--   **Receipt image submission:** Attach receipt images for expense
-    information extraction.
--   **Structured extraction:** Convert submitted messages and receipt
-    details into structured expense records.
--   **Multiple expenses per message:** Support messages containing more
-    than one expense.
--   **Review and correction:** Allow the technician to review and
-    correct extracted details before confirming and saving.
--   **Expense history:** View previously saved expenses.
--   **Error handling:** Communicate processing failures clearly and
-    allow the user to retry without crashing the application.
+### Expense Submission
+- Submit expenses using natural-language messages.
+- Upload receipt images.
+- Combine text descriptions and receipt images in one submission.
+- Support multiple expenses in a single submission.
+
+### AI-Powered Extraction
+- Use Google Gemini for text and receipt image understanding.
+- Extract expense descriptions, amounts, currencies, and dates when available.
+- Convert extraction results into structured data.
+- Validate extracted information using Pydantic models.
+- Request clarification when essential information is incomplete or unclear.
+
+### Review and Confirmation
+- Review extracted expenses before saving.
+- Edit descriptions, amounts, currencies, and dates.
+- Include or exclude individual expenses.
+- Confirm expenses before storing them.
+
+### Expense History
+- View confirmed expense records.
+- Search expenses.
+- Filter by technician and expense category.
+- Filter records by date range.
+- View summary metrics for filtered results.
+- Export filtered expense records to Excel.
+
+### Error Handling
+- Handle AI extraction and API errors.
+- Display understandable error messages.
+- Support retrying failed processing operations.
+- Avoid application crashes when processing fails.
 
 ## Technology Stack
 
-Update this section to match the libraries and services used in the
-final implementation.
-
--   **Language:** Python
--   **Application interface:** Streamlit
--   **AI / LLM:** \[Add the model provider and model used\]
--   **Image processing / OCR:** \[Add the library or service used, if
-    applicable\]
--   **Storage:** \[Add the database or storage method used\]
--   **Other dependencies:** See `requirements.txt`
+| Component | Technology |
+|---|---|
+| Programming Language | Python |
+| User Interface | Streamlit |
+| AI / LLM | Google Gemini API (Gemini 2.5 Flash) |
+| AI Integration | Google Gen AI SDK |
+| Data Validation | Pydantic |
+| Database | SQLite |
+| Data Processing | Pandas |
+| Image Handling | Pillow |
+| Excel Export | OpenPyXL |
+| Configuration | Python-dotenv |
+| Testing | Pytest |
 
 ## Getting Started
 
-### 1. Clone the repository
+### Prerequisites
 
-``` bash
+- Python installed on your system.
+- A Google Gemini API key.
+
+### 1. Clone the Repository
+
+```bash
 git clone <REPOSITORY_URL>
-cd <PROJECT_DIRECTORY>
+cd expensa
 ```
 
-### 2. Create and activate a virtual environment
+Replace `<REPOSITORY_URL>` with your repository URL.
+
+### 2. Create and Activate a Virtual Environment
 
 **Windows (PowerShell):**
 
-``` powershell
+```powershell
 python -m venv .venv
 .venv\Scripts\Activate.ps1
 ```
 
 **macOS / Linux:**
 
-``` bash
+```bash
 python3 -m venv .venv
 source .venv/bin/activate
 ```
 
-### 3. Install dependencies
+### 3. Install Dependencies
 
-``` bash
-pip install -r requirements.txt
+```bash
+python -m pip install -r requirements.txt
 ```
 
-### 4. Configure environment variables
+### 4. Configure Environment Variables
 
-Create a `.env` file in the project root, or use the configuration
-method supported by the application.
+Create a `.env` file in the project root directory and add:
 
-Add the required API credentials and configuration values. For example:
-
-``` env
-OPENAI_API_KEY=your_api_key_here
+```env
+GEMINI_API_KEY=your_gemini_api_key
+GEMINI_MODEL=gemini-2.5-flash
+DATABASE_PATH=data/expensa.db
 ```
 
-Replace this example with the exact variable names required by your
-implementation.
+Replace `your_gemini_api_key` with your actual Google Gemini API key.
 
-**Security:** Never commit API keys, passwords, or other secrets to
-GitHub. Keep `.env` out of version control and provide a `.env.example`
-file containing placeholder values only.
+**Security:** Never commit your `.env` file, API keys, or other secrets to version control. The repository includes an `.env.example` file for configuration reference.
 
-### 5. Run the application
+### 5. Run the Application
 
-Use the Streamlit entry-point file from your project. For example:
+Start the Streamlit application using:
 
-``` bash
-streamlit run <STREAMLIT_ENTRY_FILE>.py
+```bash
+streamlit run app.py
 ```
 
-Replace `<STREAMLIT_ENTRY_FILE>.py` with the actual entry-point
-filename.
+Streamlit will provide a local URL to access the application in your browser.
 
 ## How to Use
 
-1.  Launch the application.
-2.  Open the expense submission page.
-3.  Enter an expense description in the chat or attach a receipt image.
-4.  Review the extracted expense information.
-5.  Correct any inaccurate details or clarify missing information when
-    requested.
-6.  Confirm the details to save the expense.
-7.  Open the expense history page to view saved records.
+1. Launch the application.
+2. Enter the technician's name.
+3. Submit an expense description, upload a receipt image, or provide both.
+4. Wait for the AI extraction process.
+5. Review the extracted expense information.
+6. Correct inaccurate details or follow clarification instructions when needed.
+7. Include or exclude expenses as appropriate.
+8. Confirm the expenses to save them.
+9. Open the Expense History page to search, filter, and export confirmed records.
 
-If extraction fails or the submitted information is unclear, follow the
-application's message and retry or provide clarification. Do not confirm
-an expense with an uncertain amount.
+If processing fails, follow the displayed instructions to retry or start a new submission.
 
 ## Project Structure
 
-The exact structure may vary. Update this example to reflect the final
-repository:
-
-``` text
-Expensa/
-├── <application_entry_point>.py
-├── <ui_or_pages>/
-├── <source_code>/
-├── requirements.txt
+```text
+expensa/
+│
+├── data/
+│   └── expensa.db
+│
+├── database/
+│   └── receipts/
+│
+├── pages/
+│   └── expense_history.py
+│
+├── src/
+│   ├── core/
+│   ├── database/
+│   ├── integrations/
+│   │   └── llm/
+│   ├── models/
+│   ├── repositories/
+│   ├── services/
+│   └── ui/
+│
+├── tests/
+├── test_images/
+│
 ├── .env.example
 ├── .gitignore
+├── app.py
+├── requirements.txt
 └── README.md
+```
+
+## Running Tests
+
+Expensa includes automated unit tests covering the main application components:
+
+- Expense and submission models.
+- Expense and submission repositories.
+- Submission and expense services.
+- AI extraction service.
+- Gemini API integration.
+- Expense filtering and Excel export.
+
+Run the complete test suite:
+
+```bash
+python -m pytest -v
 ```
 
 ## Data and Privacy
 
--   Keep API credentials and other secrets outside the source code.
--   Do not upload real receipts or personal expense information to a
-    public repository.
--   Use sample or anonymized data when demonstrating the application.
--   Document the storage location and any data-retention considerations
-    based on the final implementation.
+- API credentials are stored in environment variables rather than source code.
+- SQLite is used for persistent expense and submission storage.
+- Receipt images are stored separately from database records.
+- Database files, environment secrets, and uploaded receipt images should not be committed to a public repository.
+- Sample images should be used when demonstrating the application.
 
-## Error Handling and Accuracy
+## Project Scope
 
-Expensa should clearly communicate errors during message processing,
-image processing, AI extraction, or saving.
+This project focuses on AI-assisted expense submission, structured information extraction, technician review and confirmation, and expense history management.
 
-The application should:
-
--   Avoid crashing when an operation fails.
--   Explain the problem in a user-friendly way.
--   Allow retrying when appropriate.
--   Ask for clarification when important information is missing or
-    uncertain.
--   Never invent or guess an expense amount.
-
-## Scope
-
-This project was developed as an individual Sprint 1 assignment for an
-Applied AI & GenAI Development track.
-
-The focus is on AI-assisted expense submission, extraction, user review,
-and expense history. Features not implemented in the final application
-should not be presented as available.
+Administrative approval workflows, advanced analytics, and other features outside the implemented scope are not included.
 
 ## Author
 
