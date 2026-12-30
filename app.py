@@ -316,28 +316,12 @@ def render_review_page():
                     key=f"currency_{index}",
                 )
 
-            has_date = st.checkbox(
-                "Specify expense date",
-                value=expense.expense_date is not None,
-                key=f"has_date_{index}",
-            )
-
-            expense_date = None
-
-            if has_date:
-                expense_date = st.date_input(
-                    "Expense date",
-                    value=expense.expense_date or date.today(),
-                    key=f"date_{index}",
-                )
-
             edited_expenses.append(
                 {
                     "include": include_expense,
                     "description": description,
                     "amount": amount,
                     "currency": currency,
-                    "expense_date": expense_date,
                 }
             )
 
@@ -345,6 +329,12 @@ def render_review_page():
                 st.divider()
 
         st.divider()
+
+        st.markdown(
+            f'<span class="exp-chip">Expense date: {date.today():%d %b %Y}</span> '
+            '<span class="exp-match">Set automatically on the day you confirm.</span>',
+            unsafe_allow_html=True,
+        )
 
         confirm_clicked = st.form_submit_button(
             "Confirm and save expenses  ✓",
@@ -388,7 +378,6 @@ def render_review_page():
                     description=description,
                     amount=amount_value,
                     currency=currency_value,
-                    expense_date=item["expense_date"],
                 )
 
                 expenses_to_save.append(expense)
